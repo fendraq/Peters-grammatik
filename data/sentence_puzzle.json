@@ -1,0 +1,23 @@
+{
+    "title": "Pussla meningar",
+    "area": "Spel",
+    "rounds": 10,
+    "instructions": "Klicka på orden i rätt ordning så att det blir en korrekt mening. Var snabb: du börjar med 100 poäng och tappar ett poäng varje sekund. Maxtid är 60 sekunder per mening. Spelet har 10 meningar.",
+    "sentences": [
+        { "words": ["Jag", "äter", "frukost"] },
+        { "words": ["Hon", "läser", "en", "bok"] },
+        { "words": ["Vi", "går", "till", "skolan"] },
+        { "words": ["Han", "spelar", "fotboll", "varje", "dag"] },
+        { "words": ["De", "köper", "bröd", "i", "affären"] },
+        { "words": ["Jag", "bor", "i", "en", "liten", "lägenhet"] },
+        { "words": ["Min", "syster", "talar", "tre", "språk"] },
+        { "words": ["Bussen", "kommer", "om", "fem", "minuter"] },
+        { "words": ["Hon", "skriver", "ett", "brev", "till", "mormor"] },
+        { "words": ["Vi", "äter", "middag", "klockan", "sex"] },
+        { "words": ["Barnen", "leker", "i", "parken", "efter", "skolan"] },
+        { "words": ["Jag", "behöver", "en", "ny", "cykel"] },
+        { "words": ["Han", "dricker", "kaffe", "på", "morgonen"] },
+        { "words": ["Läraren", "förklarar", "grammatiken", "igen"] },
+        { "words": ["Sommarlovet", "börjar", "om", "två", "veckor"] }
+    ]
+}

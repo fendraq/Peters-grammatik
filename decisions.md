@@ -128,3 +128,9 @@
 - **Motivering:** Ett nytt testspel ska skapas tillsammans med elever, så spelmenyn behöver plats för flera spel.
 - **Alternativ:** En lista med spel direkt i menyn (bort valt: tydligare med rubriken "Spel" som grupp, samma mönster som grammatikområdena).
 - **Status:** Gäller
+
+## 2026-12-17 – Nytt spel "Pussla meningar" (byggt med elever)
+- **Beslut:** Platshållaren "Nytt spel" ersätts av spelet "Pussla meningar": orden i en mening visas i slumpad ordning och eleven klickar dem i rätt ordning så snabbt som möjligt. 100 poäng per mening, minus 1 poäng per sekund (syns bredvid meningen), maxtid 60 sekunder (då rätt mening visas och omgången ger 0 poäng). Rätt ordning ger gröna ord och poängen skrivs ut till höger. 10 meningar per omgång, sedan sammanställning och "Börja om".
+- **Motivering:** Eleverna ville ha ett spel som tränar rak ordföljd (subjekt–verb–objekt) med tidspress. Meningarna ligger i `data/sentence_puzzle.json` (just nu rak ordföljd) så fler meningar kan läggas till utan kodändring.
+- **Alternativ:** Drag-och-släpp istället för klick (bort valt: krångligare på pekskärmar); ingen tidspress (bort valt: poänglogiken är en del av spelidén).
+- **Status:** Gäller

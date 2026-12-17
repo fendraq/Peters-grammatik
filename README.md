@@ -13,7 +13,7 @@ En övningssida i svenska för elever som har svenska som andraspråk. Sidan har
 
 ## Spelet "Banka ordet"
 
-Under menyposten **Spel** finns underkategorier för varje spel (inte under något grammatikområde). Just nu: **Banka ordet** och platshållaren **Nytt spel**.
+Under menyposten **Spel** finns underkategorier för varje spel (inte under något grammatikområde). Just nu: **Banka ordet** och **Pussla meningar**.
 
 - På startskärmen väljer eleven ordklass i en rullgardinsmeny: Pronomen, Substantiv, Verb eller Adjektiv. Reglerna för vald ordklass visas på startskärmen.
 - Rätt ord ger +10 poäng, fel ord −10 poäng och ett missat rätt ord 0 poäng. Poängen kan bli negativ.
@@ -29,6 +29,17 @@ Under menyposten **Spel** finns underkategorier för varje spel (inte under någ
   - `classes` – ordklasser med `label` (namn) och `explanation` (kort förklaring som visas på slutskärmen).
   - `words` – ord med `text`, `class` (id från `classes`), `level` (1–3, valfritt, standard 1) och `note` (valfri, till exempel "preteritum"). Minst 5 rätta och 5 fel ord behövs per lista. Använd bara ord som tydligt tillhör en ordklass.
 - En ny ordklass läggs till som ett nytt objekt i `lists`. Ingen kodändring behövs.
+
+## Spelet "Pussla meningar"
+
+Eleven ser orden i en mening i slumpad ordning och klickar på dem i rätt ordning, så snabbt som möjligt. Spelet byggdes tillsammans med elever som testspel för rak ordföljd.
+
+- 10 meningar per omgång. Poängen börjar på 100 per mening och minskar med 1 poäng per sekund. Poängen syns bredvid meningen.
+- Maxtid är 60 sekunder per mening. Tar tiden slut visas rätt mening och omgången ger 0 poäng.
+- När eleven placerat alla ord i rätt ordning blir orden gröna och meningens poäng skrivs ut till höger. Sedan kommer en ny mening.
+- Klicka på ett ord i meningsraden för att ta tillbaka det till orden.
+- Efter 10 meningar visas en sammanställning med totalpoängen och knappen "Börja om".
+- Meningarna ligger i `data/sentence_puzzle.json`: `title`, `rounds` (antal meningar per omgång, standard 10), `instructions` och `sentences` med `words` (orden i rätt ordning, utan slutpunkt). Just nu innehåller datafilen meningar med rak ordföljd (subjekt först). Fler meningar läggs till i `sentences` utan någon kodändring.
 
 ## Ordförståelse: "Dagens ord" och "Öva ordförståelse"
 
@@ -71,7 +82,8 @@ Under menyposten **Spel** finns underkategorier för varje spel (inte under någ
 | `js/admin.js` | Kod för lärarinloggning och "Lägg till nytt ord" |
 | `js/admin-config.json` | Användarnamn och lösenordshash för lärarinloggningen |
 | `js/whack-game.js` | Kod för spelet "Banka ordet" |
-| `data/` | Övningar i JSON-format. `_template.json` är en mall och `index.json` listar övningsfilerna. `ordforstaelse.json` är ordlistan för ordförståelse, `whack_words.json` är spelets ordlistor och `lexicon.json` är ordbasen från LEXIN |
+| `js/sentence-game.js` | Kod för spelet "Pussla meningar" |
+| `data/` | Övningar i JSON-format. `_template.json` är en mall och `index.json` listar övningsfilerna. `ordforstaelse.json` är ordlistan för ordförståelse, `whack_words.json` är Banka ordets ordlistor, `sentence_puzzle.json` är Pussla meningars meningar och `lexicon.json` är ordbasen från LEXIN |
 | `scripts/convert_lexicon.py` | Konverterar LEXIN XML till `data/lexicon.json` |
 | `text-analysis.md` | Felanalys av elevtexter som underlag för nya övningar |
 | `AGENTS.md` | Regler för AI-agenter som arbetar i repot |

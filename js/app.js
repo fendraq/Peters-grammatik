@@ -489,18 +489,32 @@
         return button;
     }
 
-    // Placeholder view for a game that is not built yet.
-    // Teachers and students will build it together later.
-    function showNewGamePlaceholder() {
-        stopActiveGame();
-        const heading = document.createElement("h2");
-        heading.textContent = "Nytt spel";
-        heading.tabIndex = -1;
+    let sentenceDataPromise = null;
 
-        const message = createMessage(
-            "Här kommer ett nytt spel. Vi bygger det tillsammans!");
-        content.replaceChildren(heading, message);
-        heading.focus();
+    function loadSentenceData() {
+        if (!sentenceDataPromise) {
+            sentenceDataPromise = fetchJson("data/sentence_puzzle.json", { cache: "no-cache" })
+                .catch(function (error) {
+                    sentenceDataPromise = null;
+                    throw error;
+                });
+        }
+        return sentenceDataPromise;
+    }
+
+    // The sentence puzzle game, built together with students.
+    function showSentenceGame() {
+        stopActiveGame();
+        content.replaceChildren();
+        if (!window.SentenceGame) {
+            content.replaceChildren(createMessage("Spelet kunde inte laddas. Försök igen senare."));
+            return;
+        }
+        loadSentenceData().then(function (gameData) {
+            stopGame = window.SentenceGame.mount(content, gameData);
+        }).catch(function () {
+            content.replaceChildren(createMessage("Spelet kunde inte laddas. Försök igen senare."));
+        });
     }
 
     function createGameSubItem(label, show) {
@@ -526,7 +540,7 @@
 
         const list = document.createElement("ul");
         list.appendChild(createGameSubItem("Banka ordet", showGameView));
-        list.appendChild(createGameSubItem("Nytt spel", showNewGamePlaceholder));
+        list.appendChild(createGameSubItem("Pussla meningar", showSentenceGame));
 
         details.append(summary, list);
         return details;
