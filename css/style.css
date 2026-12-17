@@ -779,3 +779,76 @@ footer {
         border-bottom: 1px solid #444;
     }
 }
+
+/* ----- Game "Pussla meningar" ----- */
+
+.puzzle-round {
+    font-weight: bold;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.puzzle-total {
+    margin: 0 0 1rem;
+    font-weight: bold;
+}
+
+.puzzle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    min-height: 3rem;
+}
+
+.puzzle-slots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1 1 16rem;
+    border-bottom: 2px dashed #888;
+    padding: 0 0 0.5rem;
+    min-height: 3rem;
+}
+
+.puzzle-period {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.puzzle-points {
+    font-weight: bold;
+    min-width: 8rem;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.puzzle-points.awarded {
+    color: #6cff6c;
+}
+
+.puzzle-points.timeout {
+    color: #ff8a8a;
+}
+
+.puzzle-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 2rem;
+}
+
+button.puzzle-word {
+    margin-right: 0;
+    font-size: 1.05rem;
+}
+
+button.puzzle-word.correct {
+    background: #1b5e20;
+    border-color: #6cff6c;
+}
+
+.puzzle-summary h3 {
+    margin-bottom: 0.5rem;
+}
