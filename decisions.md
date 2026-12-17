@@ -122,3 +122,9 @@
 - **Motivering:** Ordet byts dagligen, inte veckovis, så namnet ska motsvara det.
 - **Alternativ:** Behålla "Veckans ord".
 - **Status:** Gäller
+
+## 2026-12-17 – Menyn "Spel" får underkategorier
+- **Beslut:** Menyposten "Spel" blir en utfällbar sektion (som grammatikområdena) med en underkategori per spel: "Banka ordet" (öppnar spelet) och platshållaren "Nytt spel" (tom sida, ska byggas tillsammans med elever).
+- **Motivering:** Ett nytt testspel ska skapas tillsammans med elever, så spelmenyn behöver plats för flera spel.
+- **Alternativ:** En lista med spel direkt i menyn (bort valt: tydligare med rubriken "Spel" som grupp, samma mönster som grammatikområdena).
+- **Status:** Gäller

@@ -489,16 +489,47 @@
         return button;
     }
 
-    function createGameItem() {
+    // Placeholder view for a game that is not built yet.
+    // Teachers and students will build it together later.
+    function showNewGamePlaceholder() {
+        stopActiveGame();
+        const heading = document.createElement("h2");
+        heading.textContent = "Nytt spel";
+        heading.tabIndex = -1;
+
+        const message = createMessage(
+            "Här kommer ett nytt spel. Vi bygger det tillsammans!");
+        content.replaceChildren(heading, message);
+        heading.focus();
+    }
+
+    function createGameSubItem(label, show) {
+        const item = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "menu-game";
-        button.textContent = "Spel";
+        button.textContent = label;
         button.addEventListener("click", function () {
             markSelected(button);
-            showGameView();
+            show();
         });
-        return button;
+        item.appendChild(button);
+        return item;
+    }
+
+    // The menu item "Spel" is a collapsible section with one
+    // sub-item per game, like the grammar areas.
+    function createGameSection() {
+        const details = document.createElement("details");
+
+        const summary = document.createElement("summary");
+        summary.textContent = "Spel";
+
+        const list = document.createElement("ul");
+        list.appendChild(createGameSubItem("Banka ordet", showGameView));
+        list.appendChild(createGameSubItem("Nytt spel", showNewGamePlaceholder));
+
+        details.append(summary, list);
+        return details;
     }
 
     function createAreaSection(areaName, exercises) {
@@ -534,7 +565,7 @@
             menu.appendChild(createAreaSection(areaName, exercises));
         });
         menu.appendChild(createPracticeItem());
-        menu.appendChild(createGameItem());
+        menu.appendChild(createGameSection());
         if (failedCount > 0) {
             menu.appendChild(createMessage("Några övningar kunde inte laddas."));
         }
