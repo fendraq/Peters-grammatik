@@ -8,12 +8,12 @@ En övningssida i svenska för elever som har svenska som andraspråk. Sidan har
 2. **Välj rätt** – eleven väljer mellan alternativ.
 3. **Svara utifrån kontext** – eleven skriver ett svar utifrån en text eller situation.
 4. **Klicka på rätt ord** (`select-words`) – eleven klickar på ord eller delar av en mening, till exempel alla verb. Meningen ligger som lista i `words` och rätta platser (första platsen är 0) i `answers`.
-5. **Banka ordet** (`whack-words`) – ett spel där ord dyker upp på slumpade platser och eleven bankar på rätt ordklass, som i "Whack-a-mole". Spelet har en egen menypost, "Spel". Se nedan.
+5. **Banka ordet** (`whack-words`) – ett spel där ord dyker upp på slumpade platser och eleven bankar på rätt ordklass, som i "Whack-a-mole". Spelet ligger under menyposten "Spel" som underkategori. Se nedan.
 6. **Ordförståelse** (`word-comprehension`) – se nedan.
 
 ## Spelet "Banka ordet"
 
-Spelet ligger under menyposten **Spel** (inte under något grammatikområde).
+Under menyposten **Spel** finns underkategorier för varje spel (inte under något grammatikområde). Just nu: **Banka ordet** och platshållaren **Nytt spel**.
 
 - På startskärmen väljer eleven ordklass i en rullgardinsmeny: Pronomen, Substantiv, Verb eller Adjektiv. Reglerna för vald ordklass visas på startskärmen.
 - Rätt ord ger +10 poäng, fel ord −10 poäng och ett missat rätt ord 0 poäng. Poängen kan bli negativ.
